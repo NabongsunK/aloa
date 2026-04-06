@@ -1,38 +1,45 @@
 var express = require("express");
 var router = express.Router();
 
-const UserService = require("../service/login.service");
+const DependencyFactory = require("../factory/dependencyFactory");
+
+// 의존성 주입으로 UserService 생성
+const userService = DependencyFactory.createUserService();
 
 // 로그인 시도
-router.post("/", async (req, res, next) => {
-  // req.body = {login_id,password}
-  try {
-    const result = await UserService.signIn(req.body);
-    res.json(result);
-  } catch (err) {
-    next(err);
-  }
-});
+// api/login
+router.post("/", hLogin);
 
 // 회원가입
-router.post("/up", async (req, res, next) => {
-  // req.body = {login_id,password,name}
-  try {
-    const result = await UserService.signUp(req.body);
-    res.json(result);
-  } catch (err) {
-    next(err);
-  }
-});
+// api/login/up
+router.post("/up", hLoginUp);
 
 // slt
-router.get("/getslt", async (req, res, next) => {
-  try {
-    const result = await UserService.getSlt();
-    res.json(result);
-  } catch (err) {
-    next(err);
-  }
-});
+// api/login/getslt
+router.get("/getslt", hLoginGetSlt);
+
+//=====================핸들러======================
+//=================================================
+
+// 로그인 시도
+// api/login
+async function hLogin(req, res, next) {
+  const result = await userService.signIn(req.body);
+  res.json(result);
+}
+
+// 회원가입
+// api/login/up
+async function hLoginUp(req, res, next) {
+  const result = await userService.signUp(req.body);
+  res.json(result);
+}
+
+// slt
+// api/login/getslt
+async function hLoginGetSlt(req, res, next) {
+  const result = await userService.getSlt();
+  res.json(result);
+}
 
 module.exports = router;

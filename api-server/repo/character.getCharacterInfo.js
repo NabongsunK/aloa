@@ -16,7 +16,8 @@ async function getCharacterInfo(characterName) {
     "gems%2B" +
     // "colosseums%2B" +
     "collectibles%2B" +
-    "arkpassive";
+    "arkpassive%2B" +
+    "arkpassivegrid";
   const headers = {
     accept: "application/json",
     authorization: `bearer ${process.env.REACT_APP_LOSTARK_API_KEY}`,

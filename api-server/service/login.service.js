@@ -1,8 +1,10 @@
-const LoginModel = require("../repo/login");
 const { connPool, getTransaction } = require("../config/server");
 require("date-utils");
 
-const UserService = {
+class UserService {
+  constructor(loginModel) {
+    this.loginModel = loginModel;
+  }
   async signIn(article) {
     // article = {login_id,password}
     const conn = await connPool.connect();
@@ -14,7 +16,7 @@ const UserService = {
         await conn.commit();
         return { ok: false, message: "아이디 없음" };
       }
-      const data = await LoginModel.signIn(article, conn);
+      const data = await this.loginModel.signIn(article, conn);
 
       await conn.commit();
       if (data) {
@@ -29,7 +31,7 @@ const UserService = {
       // 커넥션 반납
       connPool.releaseConnection(conn);
     }
-  },
+  }
 
   async signUp(article) {
     // article = {login_id,password,name}
@@ -43,14 +45,14 @@ const UserService = {
         return { ok: false, message: "아이디 없음" };
       }
 
-      const pids = await LoginModel.getSamePid(article, conn);
+      const pids = await this.loginModel.getSamePid(article, conn);
       console.log(pids);
       if (pids) {
         await conn.commit();
         return { ok: false, message: "중복아이디" };
       }
 
-      await LoginModel.signUp(article, conn);
+      await this.loginModel.signUp(article, conn);
       await conn.commit();
       return { ok: true, message: "회원가입완료" };
     } catch (err) {
@@ -61,14 +63,14 @@ const UserService = {
       // 커넥션 반납
       connPool.releaseConnection(conn);
     }
-  },
+  }
 
   async getSlt() {
     let transaction;
     try {
       transaction = await getTransaction();
 
-      const data = await LoginModel.getSlt(transaction);
+      const data = await this.loginModel.getSlt(transaction);
 
       await transaction.commit();
       return data;
@@ -80,7 +82,7 @@ const UserService = {
         await transaction.release();
       }
     }
-  },
-};
+  }
+}
 
 module.exports = UserService;

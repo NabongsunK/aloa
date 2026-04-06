@@ -1,7 +1,10 @@
 var express = require("express");
 var router = express.Router();
 
-const CharacterService = require("../service/character");
+const DependencyFactory = require("../factory/dependencyFactory");
+
+// 의존성 주입으로 CharacterService 생성
+const characterService = DependencyFactory.createCharacterService();
 
 // 캐릭터명으로 원정대 검색
 // api/card/expedition/:name
@@ -31,7 +34,7 @@ router.get("/isArkPassive/:name", hCardIsArkPassive);
 async function hCardExpedition(req, res, next) {
   const characterName = req.params.name;
   try {
-    const result = await CharacterService.getExpedition(characterName);
+    const result = await characterService.getExpedition(characterName);
     res.json(result);
   } catch (err) {
     next(err);
@@ -43,7 +46,7 @@ async function hCardExpedition(req, res, next) {
 async function hCardExpeditionRaw(req, res, next) {
   const characterName = req.params.name;
   try {
-    const result = await CharacterService.getExpeditionRaw(characterName);
+    const result = await characterService.getExpeditionRaw(characterName);
     res.json(result);
   } catch (err) {
     next(err);
@@ -55,7 +58,7 @@ async function hCardExpeditionRaw(req, res, next) {
 async function hCardCharacterInfo(req, res, next) {
   const characterName = req.params.name;
   try {
-    const result = await CharacterService.getCharacterInfo(characterName);
+    const result = await characterService.getCharacterInfo(characterName);
     res.json(result);
   } catch (err) {
     next(err);
@@ -67,7 +70,7 @@ async function hCardCharacterInfo(req, res, next) {
 async function hCardCharacterInfoRaw(req, res, next) {
   const characterName = req.params.name;
   try {
-    const result = await CharacterService.getCharacterInfoRaw(characterName);
+    const result = await characterService.getCharacterInfoRaw(characterName);
     res.json(result);
   } catch (err) {
     next(err);
@@ -79,7 +82,7 @@ async function hCardCharacterInfoRaw(req, res, next) {
 async function hCardIsArkPassive(req, res, next) {
   const characterName = req.params.name;
   try {
-    const result = await CharacterService.isArkPassive(characterName);
+    const result = await characterService.isArkPassive(characterName);
     res.json(result);
   } catch (err) {
     next(err);
