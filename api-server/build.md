@@ -78,8 +78,6 @@ npm run dev:production
 # MSSQL 2022 (최신 버전)
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=MyPass@12345" -p 1433:1433 --name sqlserver --hostname sqlserver -d mcr.microsoft.com/mssql/server:2022-latest
 
-# MSSQL 2019 (안정 버전)
-docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=MyPass@12345" -p 1433:1433 --name sqlserver2019 --hostname sqlserver2019 -d mcr.microsoft.com/mssql/server:2019-latest
 ```
 
 ### 3. 컨테이너 관리

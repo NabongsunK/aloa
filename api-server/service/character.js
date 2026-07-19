@@ -9,25 +9,21 @@ class CharacterService {
   }
 
   async getExpedition(characterName) {
-    try {
-      const res = await this.expeditionRepo(characterName);
-      if (!res || !res.length) {
-        throw new Error("캐릭터 닉네임을 찾을 수 없습니다.");
-      }
-
-      const data = new CharacterGetExpeditionModel(await _processData(res));
-      return data;
-    } catch (err) {
-      throw err;
+    const res = await this.expeditionRepo(characterName);
+    if (!res || !res.length) {
+      throw new Error("캐릭터 닉네임을 찾을 수 없습니다.");
     }
+
+    const data = new CharacterGetExpeditionModel(await _processData(res));
+    return data;
 
     function _sortData(arr) {
       return arr.sort((a, b) => {
         const aItemMaxLevel = parseFloat(
-          (a["ItemMaxLevel"] || "0").replace(/,/g, "")
+          (a["ItemMaxLevel"] || "0").replace(/,/g, ""),
         );
         const bItemMaxLevel = parseFloat(
-          (b["ItemMaxLevel"] || "0").replace(/,/g, "")
+          (b["ItemMaxLevel"] || "0").replace(/,/g, ""),
         );
 
         if (aItemMaxLevel < bItemMaxLevel) return 1;
@@ -78,26 +74,17 @@ class CharacterService {
   }
 
   async getCharacterInfo(characterName) {
-    try {
-      const rawData = await this.characterInfoRepo(characterName);
-      if (!rawData) {
-        throw new Error("캐릭터 정보를 가져올 수 없습니다.");
-      }
-
-      // Model에서 모든 파싱 처리
-      return new CharacterGetCharacterInfoModel(rawData);
-    } catch (err) {
-      throw err;
+    const rawData = await this.characterInfoRepo(characterName);
+    if (!rawData) {
+      throw new Error("캐릭터 정보를 가져올 수 없습니다.");
     }
+
+    // Model에서 모든 파싱 처리
+    return new CharacterGetCharacterInfoModel(rawData);
   }
 
   async isArkPassive(characterName) {
-    try {
-      const res = await this.arkPassiveRepo(characterName);
-      return res;
-    } catch (err) {
-      throw err;
-    }
+    return this.arkPassiveRepo(characterName);
   }
 }
 

@@ -1,11 +1,17 @@
+### 변수 설정
+@characterName = 짹키창
+@apiKey = {{$dotenv REACT_APP_LOSTARK_API_KEY}}
+
 ### Lost Ark API - 아크 패시브 조회
 GET https://developer-lostark.game.onstove.com/armories/characters/{{characterName}}
 Accept: application/json
 Authorization: Bearer {{apiKey}}
 
-### 변수 설정
-@characterName = 짹키창
-@apiKey = {{$dotenv REACT_APP_LOSTARK_API_KEY}}
+### Lost Ark API - 아크 패시브 조회
+GET https://developer-lostark.game.onstove.com/armories/characters/{{characterName}}?filters=profiles%2Bequipment%2Bengravings%2Bcards%2Bgems%2Bcollectibles%2Barkpassive%2Barkgrid
+Accept: application/json
+Authorization: Bearer {{apiKey}}
+
 
 ### 사용 예시
 GET https://developer-lostark.game.onstove.com/armories/characters/홍길동?filters=arkpassive%2B
@@ -62,3 +68,6 @@ Content-Type: application/json
 ### SLT 조회
 GET http://localhost:4400/api/login/getslt
 Accept: application/json
+
+
+

@@ -17,18 +17,14 @@ async function getCharacterInfo(characterName) {
     // "colosseums%2B" +
     "collectibles%2B" +
     "arkpassive%2B" +
-    "arkpassivegrid";
+    "arkgrid";
   const headers = {
     accept: "application/json",
     authorization: `bearer ${process.env.REACT_APP_LOSTARK_API_KEY}`,
   };
 
-  try {
-    const res = await lostArk.get(url, { headers: headers });
-    return res.data;
-  } catch (err) {
-    throw err;
-  }
+  const res = await lostArk.get(url, { headers: headers });
+  return res.data;
 }
 
 module.exports = getCharacterInfo;
